@@ -44,7 +44,7 @@ The recording object gets stored in heartbeat's internal storage by its id:
 
 You can retrieve this recording object by the recording id that is returned by both `song.startRecording()` and `song.stopRecording()`:
 
-
+```javascript
     // create a track and provide a name (optional)
     var track = sequencer.createTrack('my audio track');
 
@@ -73,13 +73,12 @@ You can retrieve this recording object by the recording id that is returned by b
         var recording = song.getAudioRecordingData(recordId);
     });
 
-
-
+```
 
 
 There is another, a bit more elaborate way of retrieving the recording object from the recordings (plural) that gets sent as an argument when the `recorded_events` event fires:
 
-```
+```javascript
 song.addEventListener('recorded_events', function(recordings){
     // the recordings object is a plain javascript object that contains all recordings organized per track,
     // the track name is used as key, the value is an array containing all recorded events
@@ -110,7 +109,7 @@ If you are recording audio you have to deal with latency. Latency can be caused 
 
 Professional DAW's like Cubase, Ardour or Logic usually have to deal with the latency that is caused by buffering. The latency can be calculated very easily and the DAW will compensate it for you automatically:
 
-```
+```javascript
 var sampleRate = 44100; // value in Hz, other common values are 48000, 96000 and even 192000
 var buffersize = 8192; // this is the amount of bytes/samples that are buffered
 var millisPerSample = (1/sampleRate) * 1000; // calculate the duration of one single sample
@@ -126,14 +125,14 @@ In heartbeat I use a buffer of 8192 samples (configurable) and I have tried to c
 
 So I added a function that lets you adjust the latency per recording and a function that lets you adjust the latency for all recordings. The first function takes three arguments:
 
-```
+```javascript
 song.setAudioRecordingLatency(recordId, value, function(data){
     // data is the object that contains all updated recording data, see above
 });
 ```
 
 And the second takes only one value:
-```
+```javascript
 song.adjustLatencyForAllRecordings(value);
 ```
 
@@ -153,7 +152,7 @@ Note: soon an audio editor will be added to heartbeat, in this editor you will b
 
 As mentioned above, the recording object that is created after you've finished an audio recording also contains an array of one or more data URI's of waveform images. The waveform images are generated with default settings, but you can also control the how waveform images are created by passing a configuration object to the track:
 
-```
+```javascript
 track.setWaveformConfig({
     height: 200,
     width: 800,
