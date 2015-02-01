@@ -44,37 +44,37 @@ The recording object gets stored in heartbeat's internal storage by its id:
 
 You can retrieve this recording object by the recording id that is returned by both `song.startRecording()` and `song.stopRecording()`:
 
-```
-// create a track and provide a name (optional)
-var track = sequencer.createTrack('my audio track');
 
-// make it possible to record audio to this track
-track.recordEnabled = 'audio';
+    // create a track and provide a name (optional)
+    var track = sequencer.createTrack('my audio track');
 
-// start your recording, store the recording id
-var recordId = song.startRecording();
+    // make it possible to record audio to this track
+    track.recordEnabled = 'audio';
 
-// record something and stop recording again
-var recordId2 = song.stopRecording();
+    // start your recording, store the recording id
+    var recordId = song.startRecording();
 
-// prints "true"
-console.log(recordId === recordId2);
+    // record something and stop recording again
+    var recordId2 = song.stopRecording();
 
-// then wait for the recorded_events event to fire
-song.addEventListener('recorded_events', function(){
+    // prints "true"
+    console.log(recordId === recordId2);
 
-    // retrieve the recording directly from the storage object
-    var recording = sequencer.storage.audio.recordings[recordId];
+    // then wait for the recorded_events event to fire
+    song.addEventListener('recorded_events', function(){
 
-    // you can also use
-    var recording = track.getAudioRecordingData(recordId);
+        // retrieve the recording directly from the storage object
+        var recording = sequencer.storage.audio.recordings[recordId];
 
-    // or
-    var recording = song.getAudioRecordingData(recordId);
-});
+        // you can also use
+        var recording = track.getAudioRecordingData(recordId);
+
+        // or
+        var recording = song.getAudioRecordingData(recordId);
+    });
 
 
-```
+
 
 
 There is another, a bit more elaborate way of retrieving the recording object from the recordings (plural) that gets sent as an argument when the `recorded_events` event fires:
